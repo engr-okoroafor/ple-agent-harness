@@ -1,0 +1,11 @@
+# Physical-Engineering's Last Exam harness entry. No secrets here: the
+# evaluator injects the model key for google-cloud/ models.
+name: ple-agent-harness
+model_api: google-cloud/claude-opus-5-5
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  MAX_FIX_ROUNDS: "2"
+  COMPACT_AT_TOKENS: "160000"
